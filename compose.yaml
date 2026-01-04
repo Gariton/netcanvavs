@@ -1,0 +1,44 @@
+services:
+  netcanvas:
+    image: library/node:22
+    container_name: netcanvas_webapp
+    tty: true
+    working_dir: /app
+    restart: unless-stopped
+    volumes:
+      - ./app:/app
+    ports:
+      - ${PORT}:${PORT}/tcp
+    env_file:
+      - ./.env
+    environment:
+      - NODE_TLS_REJECT_UNAUTHORIZED=0
+    command: bash -c "npm install && npm run dev"
+    depends_on:
+      - redis
+      - postgres
+
+  redis:
+    image: library/redis:8.2.0
+    container_name: netcanvas_redis
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec"]
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - ./redis:/data
+  
+  postgres:
+    image: library/postgres:16
+    container_name: netcanvas_pg
+    restart: unless-stopped
+    env_file:
+      - ./.env
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+    ports:
+      - "${PG_PORT}:5432"
+    volumes:
+      - ./db:/var/lib/postgresql/data

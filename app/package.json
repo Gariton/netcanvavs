@@ -1,0 +1,42 @@
+{
+  "name": "app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "NODE_ENV=development tsx server.ts",
+    "build": "next build",
+    "start": "NODE_ENV=production node server.ts",
+    "lint": "eslint",
+    "archive": "NODE_ENV=development tsx ws/archive_worker.ts"
+  },
+  "dependencies": {
+    "@mantine/core": "^8.3.10",
+    "@mantine/hooks": "^8.3.10",
+    "@tabler/icons-react": "^3.36.0",
+    "@xyflow/react": "^12.10.0",
+    "dotenv": "^17.2.3",
+    "drizzle-orm": "^0.45.1",
+    "lodash": "^4.17.21",
+    "motion": "^12.23.26",
+    "next": "16.1.1",
+    "perfect-freehand": "^1.2.2",
+    "pg": "^8.13.1",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "redis": "^5.10.0",
+    "shapeit": "github:Appfairy/shapeit",
+    "uuid": "^13.0.0",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/ws": "^8.18.1",
+    "babel-plugin-react-compiler": "1.0.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.1.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5"
+  }
+}
